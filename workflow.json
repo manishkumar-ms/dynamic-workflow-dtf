@@ -1,0 +1,28 @@
+{
+  "orchestrationName": "JsonDrivenOrchestration_3_1_0",
+  "version": "3_1_0",
+  "steps": [
+    {
+      "type": "CallActivityWithRetry",
+      "name": "ProcessOrderActivity",
+      "input": { "orderId": "12345", "fail": true },
+      "retryOptions": { "maxAttempts": 2, "firstRetryInterval": "00:00:02", "backoffCoefficient": 2.0 },
+      "failureHandling": { "onFailure": "continue" }
+    },
+    {
+      "type": "CallActivity",
+      "name": "SendNotificationActivity",
+      "input": { "message": "Order processing completed1" }
+    },
+    {
+      "type": "CallActivity",
+      "name": "SendNotificationActivity",
+      "input": { "message": "Order processing completed2" }
+    },
+    {
+      "type": "CallActivity",
+      "name": "SendNotificationActivity",
+      "input": { "message": "Order processing completed3" }
+    }
+  ]
+}
